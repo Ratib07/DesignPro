@@ -1,0 +1,450 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --brand:#1DBF73;--brand-dark:#19a463;--brand-light:#e8faf2;
+  --bg:#0d0d0d;--bg2:#161616;--bg3:#1e1e1e;
+  --text:#f5f5f5;--muted:#888;--border:rgba(255,255,255,0.08);
+  --radius:12px;--radius-lg:18px;
+}
+html{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:15px;}
+
+/* NAV */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:0 28px;height:62px;border-bottom:1px solid var(--border);background:rgba(13,13,13,0.95);backdrop-filter:blur(12px);position:sticky;top:0;z-index:200;}
+.nav-logo{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;letter-spacing:-0.5px;}
+.nav-logo span{color:var(--brand);}
+.nav-links{display:flex;gap:2px;}
+.nav-btn{background:none;border:none;color:var(--muted);padding:7px 14px;border-radius:8px;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .18s;}
+.nav-btn:hover,.nav-btn.active{background:var(--bg3);color:var(--text);}
+.nav-cta{background:var(--brand);color:#000;border:none;padding:8px 18px;border-radius:8px;font-size:13px;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .18s;margin-left:8px;}
+.nav-cta:hover{background:var(--brand-dark);}
+
+/* PAGES */
+.page{display:none;animation:fadeUp .3s ease;}
+.page.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* HERO */
+.hero{padding:70px 28px 60px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(29,191,115,0.12) 0%, transparent 70%);pointer-events:none;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:12px;color:var(--brand);font-weight:500;margin-bottom:22px;letter-spacing:.3px;}
+.hero-dot{width:7px;height:7px;background:var(--brand);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(30px,5vw,52px);font-weight:800;line-height:1.1;letter-spacing:-1.5px;margin-bottom:18px;}
+.hero h1 .accent{color:var(--brand);}
+.hero p{font-size:16px;color:var(--muted);max-width:480px;margin:0 auto 32px;line-height:1.6;}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-primary{background:var(--brand);color:#000;border:none;padding:13px 28px;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .18s;}
+.btn-primary:hover{background:var(--brand-dark);transform:translateY(-1px);}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border);padding:13px 28px;border-radius:10px;font-size:15px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .18s;}
+.btn-outline:hover{border-color:var(--brand);color:var(--brand);}
+.hero-stats{display:flex;justify-content:center;gap:40px;margin-top:48px;padding-top:32px;border-top:1px solid var(--border);flex-wrap:wrap;}
+.stat-n{font-family:'Syne',sans-serif;font-size:26px;font-weight:700;color:var(--brand);}
+.stat-l{font-size:12px;color:var(--muted);margin-top:2px;}
+
+/* SECTION */
+.section{padding:48px 28px;}
+.sec-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:28px;gap:12px;flex-wrap:wrap;}
+.sec-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:700;letter-spacing:-.5px;}
+.sec-sub{font-size:13px;color:var(--muted);margin-top:4px;}
+.sec-link{font-size:13px;color:var(--brand);cursor:pointer;white-space:nowrap;}
+.sec-link:hover{text-decoration:underline;}
+
+/* SERVICE CARDS */
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;}
+.svc-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px 20px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden;}
+.svc-card::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 0%, rgba(29,191,115,0.06) 0%, transparent 70%);opacity:0;transition:opacity .2s;}
+.svc-card:hover{border-color:rgba(29,191,115,0.4);transform:translateY(-3px);}
+.svc-card:hover::before{opacity:1;}
+.svc-icon{width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;}
+.svc-card h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:5px;}
+.svc-card p{font-size:12px;color:var(--muted);line-height:1.5;}
+.svc-start{font-size:12px;color:var(--brand);margin-top:12px;font-weight:500;}
+
+/* PORTFOLIO */
+.pf-filters{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap;}
+.pf-filter{background:var(--bg3);border:1px solid var(--border);color:var(--muted);padding:6px 14px;border-radius:20px;font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .18s;}
+.pf-filter.active,.pf-filter:hover{background:var(--brand);color:#000;border-color:var(--brand);}
+.pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;}
+.pf-item{aspect-ratio:1;border-radius:var(--radius);overflow:hidden;position:relative;cursor:pointer;border:1px solid var(--border);}
+.pf-item:hover .pf-overlay{opacity:1;}
+.pf-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;}
+.pf-overlay{position:absolute;inset:0;background:rgba(0,0,0,.75);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;opacity:0;transition:opacity .2s;}
+.pf-overlay span{font-size:12px;color:#fff;font-weight:500;}
+.pf-overlay small{font-size:11px;color:var(--brand);}
+
+/* PRICING */
+.pkg-tabs{display:flex;gap:6px;margin-bottom:24px;flex-wrap:wrap;}
+.pkg-tab{background:var(--bg3);border:1px solid var(--border);color:var(--muted);padding:7px 16px;border-radius:8px;font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .18s;}
+.pkg-tab.active{background:var(--brand);color:#000;border-color:var(--brand);font-weight:500;}
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;}
+.pkg-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px 22px;position:relative;transition:border-color .2s;}
+.pkg-card.hot{border-color:var(--brand);}
+.hot-badge{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--brand);color:#000;font-size:11px;font-weight:600;padding:4px 14px;border-radius:0 0 8px 8px;font-family:'Syne',sans-serif;white-space:nowrap;}
+.pkg-tier{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;}
+.pkg-price-row{display:flex;align-items:baseline;gap:5px;margin-bottom:4px;}
+.pkg-price{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:var(--brand);}
+.pkg-price-sub{font-size:13px;color:var(--muted);}
+.pkg-delivery{font-size:12px;color:var(--muted);margin-bottom:18px;}
+.pkg-features{list-style:none;margin-bottom:22px;}
+.pkg-features li{font-size:13px;padding:7px 0;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;color:#ccc;}
+.pkg-features li:last-child{border-bottom:none;}
+.chk{color:var(--brand);font-size:14px;flex-shrink:0;}
+.pkg-btn{width:100%;padding:11px;border-radius:9px;font-size:14px;cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:all .18s;}
+.pkg-btn-outline{background:transparent;color:var(--text);border:1px solid var(--border);}
+.pkg-btn-outline:hover{border-color:var(--brand);color:var(--brand);}
+.pkg-btn-solid{background:var(--brand);color:#000;border:none;}
+.pkg-btn-solid:hover{background:var(--brand-dark);}
+
+/* ORDER FORM */
+.order-layout{display:grid;grid-template-columns:1fr 320px;gap:20px;align-items:start;}
+@media(max-width:700px){.order-layout{grid-template-columns:1fr;}}
+.form-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:24px;}
+.form-card h3{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:18px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.step-badge{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;background:var(--brand);color:#000;font-size:11px;font-weight:700;border-radius:50%;margin-right:8px;}
+.form-row{margin-bottom:14px;}
+.form-row label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;letter-spacing:.3px;}
+.form-row input,.form-row select,.form-row textarea{width:100%;padding:10px 13px;border-radius:9px;border:1px solid var(--border);background:var(--bg3);color:var(--text);font-size:14px;font-family:'DM Sans',sans-serif;outline:none;transition:border-color .18s;}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--brand);}
+.form-row select option{background:var(--bg2);}
+.form-row textarea{min-height:90px;resize:vertical;}
+.form-grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.o-pkg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:4px;}
+.o-pkg{border:1px solid var(--border);border-radius:9px;padding:11px 8px;text-align:center;cursor:pointer;transition:all .18s;}
+.o-pkg:hover{border-color:rgba(29,191,115,.5);}
+.o-pkg.sel{border-color:var(--brand);background:rgba(29,191,115,.08);}
+.o-pkg-name{font-size:12px;font-weight:500;margin-bottom:3px;}
+.o-pkg-price{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--brand);}
+.o-pkg-days{font-size:10px;color:var(--muted);margin-top:2px;}
+.submit-big{width:100%;padding:14px;background:var(--brand);color:#000;border:none;border-radius:10px;font-size:16px;font-weight:600;cursor:pointer;font-family:'Syne',sans-serif;transition:all .18s;margin-top:16px;}
+.submit-big:hover{background:var(--brand-dark);transform:translateY(-1px);}
+
+/* ORDER SUMMARY */
+.summary-card{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;position:sticky;top:74px;}
+.summary-card h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.sum-row{display:flex;justify-content:space-between;font-size:13px;padding:6px 0;color:var(--muted);}
+.sum-row span:last-child{color:var(--text);font-weight:500;}
+.sum-divider{border:none;border-top:1px solid var(--border);margin:10px 0;}
+.sum-total{display:flex;justify-content:space-between;font-size:16px;font-weight:600;padding:6px 0;}
+.sum-total span:last-child{color:var(--brand);font-family:'Syne',sans-serif;font-size:18px;}
+.trust-row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap;}
+.trust-badge{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:5px 10px;font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;}
+
+/* SUCCESS */
+.success-screen{text-align:center;padding:60px 24px;}
+.success-icon{width:70px;height:70px;background:rgba(29,191,115,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 20px;font-size:30px;}
+.success-screen h2{font-family:'Syne',sans-serif;font-size:24px;font-weight:700;margin-bottom:10px;}
+.success-screen p{color:var(--muted);font-size:14px;max-width:360px;margin:0 auto 28px;line-height:1.6;}
+</style>
+
+<div class="nav">
+  <div class="nav-logo">Design<span>Pro</span></div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="showPage('home',this)">Home</button>
+    <button class="nav-btn" onclick="showPage('portfolio',this)">Portfolio</button>
+    <button class="nav-btn" onclick="showPage('pricing',this)">Pricing</button>
+    <button class="nav-btn" onclick="showPage('order',this)">Order</button>
+  </div>
+  <button class="nav-cta" onclick="showPage('order',null)">Get a Quote</button>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="hero-eyebrow"><span class="hero-dot"></span>Available for new projects</div>
+    <h1>I'll design your<br><span class="accent">brand identity</span><br>from scratch.</h1>
+    <p>Logo, social media graphics, banners & UI/UX — professional quality delivered fast.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="showPage('order',null)">Start an Order</button>
+      <button class="btn-outline" onclick="showPage('portfolio',null)">View Portfolio</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">150+</div><div class="stat-l">Projects delivered</div></div>
+      <div><div class="stat-n">4.9★</div><div class="stat-l">Average rating</div></div>
+      <div><div class="stat-n">24h</div><div class="stat-l">Avg. delivery</div></div>
+      <div><div class="stat-n">98%</div><div class="stat-l">Repeat clients</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-header">
+      <div><div class="sec-title">Services</div><div class="sec-sub">What I specialise in</div></div>
+      <div class="sec-link" onclick="showPage('pricing',null)">See pricing →</div>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card" onclick="orderService('logo')">
+        <div class="svc-icon" style="background:rgba(29,191,115,.12);">🎨</div>
+        <h3>Logo Design</h3>
+        <p>Timeless, modern logos that make your brand unforgettable.</p>
+        <div class="svc-start">Starting at $15</div>
+      </div>
+      <div class="svc-card" onclick="orderService('social')">
+        <div class="svc-icon" style="background:rgba(99,153,34,.12);">📱</div>
+        <h3>Social Media</h3>
+        <p>Posts, stories & covers that stop the scroll every time.</p>
+        <div class="svc-start">Starting at $10</div>
+      </div>
+      <div class="svc-card" onclick="orderService('banner')">
+        <div class="svc-icon" style="background:rgba(239,159,39,.12);">🖼️</div>
+        <h3>Banner & Flyer</h3>
+        <p>Eye-catching print and web banners for every occasion.</p>
+        <div class="svc-start">Starting at $12</div>
+      </div>
+      <div class="svc-card" onclick="orderService('uiux')">
+        <div class="svc-icon" style="background:rgba(55,138,221,.12);">💻</div>
+        <h3>UI/UX Design</h3>
+        <p>Clean, intuitive interfaces for apps and websites.</p>
+        <div class="svc-start">Starting at $40</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="padding-top:0;">
+    <div style="background:linear-gradient(135deg,rgba(29,191,115,.1),rgba(29,191,115,.03));border:1px solid rgba(29,191,115,.2);border-radius:var(--radius-lg);padding:28px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+      <div>
+        <div style="font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:4px;">Ready to elevate your brand?</div>
+        <div style="font-size:13px;color:var(--muted);">Get a custom quote in under 24 hours.</div>
+      </div>
+      <button class="btn-primary" onclick="showPage('order',null)">Order now →</button>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFOLIO -->
+<div id="portfolio" class="page">
+  <div class="section">
+    <div class="sec-header">
+      <div><div class="sec-title">Portfolio</div><div class="sec-sub">Recent client work</div></div>
+    </div>
+    <div class="pf-filters">
+      <button class="pf-filter active" onclick="filterPF('all',this)">All</button>
+      <button class="pf-filter" onclick="filterPF('logo',this)">Logo</button>
+      <button class="pf-filter" onclick="filterPF('social',this)">Social</button>
+      <button class="pf-filter" onclick="filterPF('banner',this)">Banner</button>
+      <button class="pf-filter" onclick="filterPF('uiux',this)">UI/UX</button>
+    </div>
+    <div class="pf-grid" id="pfGrid"></div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div id="pricing" class="page">
+  <div class="section">
+    <div class="sec-header">
+      <div><div class="sec-title">Pricing</div><div class="sec-sub">Simple, transparent packages</div></div>
+    </div>
+    <div class="pkg-tabs" id="pkgTabs"></div>
+    <div class="pkg-grid" id="pkgCards"></div>
+  </div>
+</div>
+
+<!-- ORDER -->
+<div id="order" class="page">
+  <div class="section">
+    <div class="sec-header">
+      <div><div class="sec-title">Place an Order</div><div class="sec-sub">Fill in the brief — I'll respond within 24 hours</div></div>
+    </div>
+    <div id="orderFormWrap">
+      <div class="order-layout">
+        <div style="display:flex;flex-direction:column;gap:16px;">
+          <div class="form-card">
+            <h3><span class="step-badge">1</span>Service type</h3>
+            <div class="form-row">
+              <label>WHAT DO YOU NEED?</label>
+              <select id="svcSelect" onchange="onSvcChange()">
+                <option value="logo">Logo Design</option>
+                <option value="social">Social Media Design</option>
+                <option value="banner">Banner / Flyer</option>
+                <option value="uiux">UI/UX Design</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-card">
+            <h3><span class="step-badge">2</span>Choose a package</h3>
+            <div class="o-pkg-grid" id="oPkgGrid"></div>
+          </div>
+          <div class="form-card">
+            <h3><span class="step-badge">3</span>Your details</h3>
+            <div class="form-grid2">
+              <div class="form-row"><label>FULL NAME</label><input type="text" id="oName" placeholder="John Smith" /></div>
+              <div class="form-row"><label>EMAIL</label><input type="email" id="oEmail" placeholder="you@email.com" /></div>
+            </div>
+            <div class="form-row"><label>BRAND / COMPANY NAME (OPTIONAL)</label><input type="text" placeholder="Your brand name" /></div>
+          </div>
+          <div class="form-card">
+            <h3><span class="step-badge">4</span>Project brief</h3>
+            <div class="form-row"><label>DESCRIBE YOUR PROJECT</label><textarea id="oBrief" placeholder="What style, colors, and ideas do you have in mind? The more detail, the better!"></textarea></div>
+            <div class="form-row"><label>REFERENCE LINKS (OPTIONAL)</label><input type="url" placeholder="https://example.com" /></div>
+          </div>
+          <button class="submit-big" onclick="submitOrder()">Submit Order →</button>
+        </div>
+        <div class="summary-card" id="summaryCard">
+          <h3>Order Summary</h3>
+          <div class="sum-row"><span>Service</span><span id="sumSvc">Logo Design</span></div>
+          <div class="sum-row"><span>Package</span><span id="sumPkg">Standard</span></div>
+          <div class="sum-row"><span>Delivery</span><span id="sumDel">3 days</span></div>
+          <div class="sum-row"><span>Revisions</span><span id="sumRev">5 revisions</span></div>
+          <hr class="sum-divider">
+          <div class="sum-total"><span>Total</span><span id="sumPrice">$35</span></div>
+          <div class="trust-row">
+            <div class="trust-badge">✓ Secure checkout</div>
+            <div class="trust-badge">✓ 100% satisfaction</div>
+            <div class="trust-badge">✓ Fast delivery</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="successScreen" style="display:none;">
+      <div class="success-screen">
+        <div class="success-icon">✓</div>
+        <h2>Order Received!</h2>
+        <p>Thanks for your order! I'll review your brief and get back to you within 24 hours with a confirmation and any follow-up questions.</p>
+        <button class="btn-primary" onclick="resetOrder()">Place another order</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const pricing={
+  logo:[
+    {tier:"Basic",price:15,days:2,revisions:"2 revisions",features:["1 concept","2 revisions","PNG delivery","No source file"]},
+    {tier:"Standard",price:35,days:3,revisions:"5 revisions",features:["3 concepts","5 revisions","PNG + PDF","Source file (AI)"],hot:true},
+    {tier:"Premium",price:70,days:5,revisions:"Unlimited",features:["5 concepts","Unlimited revisions","All formats","Brand style guide"]}
+  ],
+  social:[
+    {tier:"Basic",price:10,days:1,revisions:"1 revision",features:["3 posts","1 revision","JPG only","1 platform"]},
+    {tier:"Standard",price:25,days:2,revisions:"3 revisions",features:["8 posts","3 revisions","JPG + PNG","2 platforms"],hot:true},
+    {tier:"Premium",price:55,days:4,revisions:"Unlimited",features:["20 posts","Unlimited revisions","All formats","All platforms"]}
+  ],
+  banner:[
+    {tier:"Basic",price:12,days:1,revisions:"2 revisions",features:["1 banner","2 revisions","JPG/PNG","Web only"]},
+    {tier:"Standard",price:28,days:2,revisions:"4 revisions",features:["3 banners","4 revisions","JPG + PDF","Web & print"],hot:true},
+    {tier:"Premium",price:60,days:3,revisions:"Unlimited",features:["8 banners","Unlimited revisions","All formats","Print-ready files"]}
+  ],
+  uiux:[
+    {tier:"Basic",price:40,days:3,revisions:"2 revisions",features:["3 screens","2 revisions","Figma file","Mobile only"]},
+    {tier:"Standard",price:90,days:5,revisions:"4 revisions",features:["8 screens","4 revisions","Figma + prototype","Mobile + web"],hot:true},
+    {tier:"Premium",price:180,days:7,revisions:"Unlimited",features:["20 screens","Unlimited revisions","Full prototype","Design system"]}
+  ]
+};
+const svcLabels={logo:"Logo Design",social:"Social Media",banner:"Banner / Flyer",uiux:"UI/UX Design"};
+const portfolio=[
+  {cat:"logo",label:"TechBrand",sub:"Logo Design",bg:"#0a2a1a",tc:"#1DBF73"},
+  {cat:"social",label:"SocialPost",sub:"Instagram Post",bg:"#1a1a0a",tc:"#EF9F27"},
+  {cat:"banner",label:"EventFlyer",sub:"Event Banner",bg:"#1a0a0a",tc:"#E24B4A"},
+  {cat:"uiux",label:"Dashboard",sub:"UI/UX Design",bg:"#0a0a2a",tc:"#378ADD"},
+  {cat:"logo",label:"FoodCo",sub:"Logo Design",bg:"#0a2a2a",tc:"#1D9E75"},
+  {cat:"social",label:"InstaStory",sub:"Story Design",bg:"#2a0a1a",tc:"#D4537E"},
+  {cat:"banner",label:"SaleFlyer",sub:"Sale Banner",bg:"#1a1a0a",tc:"#BA7517"},
+  {cat:"uiux",label:"LandingPg",sub:"Web UI",bg:"#0a1a2a",tc:"#185FA5"},
+  {cat:"logo",label:"EcoShop",sub:"Brand Logo",bg:"#0a2a10",tc:"#639922"},
+  {cat:"social",label:"FBCover",sub:"Cover Photo",bg:"#2a1a0a",tc:"#D85A30"},
+  {cat:"banner",label:"WebBanner",sub:"Web Ad",bg:"#0a1a1a",tc:"#1D9E75"},
+  {cat:"uiux",label:"MobileApp",sub:"App Design",bg:"#1a0a2a",tc:"#7F77DD"}
+];
+
+let selPkg=1,curSvc='logo';
+
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  if(id==='pricing')renderPricing(curSvc);
+  if(id==='order')renderOPkgs();
+  if(id==='portfolio')renderPortfolio('all');
+}
+
+function renderPortfolio(cat){
+  document.getElementById('pfGrid').innerHTML=portfolio.map(p=>{
+    const hide=cat!=='all'&&p.cat!==cat?'display:none;':'';
+    return`<div class="pf-item" data-cat="${p.cat}" style="${hide}"><div class="pf-bg" style="background:${p.bg};color:${p.tc};">${p.label}</div><div class="pf-overlay"><span>${p.label}</span><small>${p.sub}</small></div></div>`;
+  }).join('');
+}
+
+function filterPF(cat,btn){
+  document.querySelectorAll('.pf-filter').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#pfGrid .pf-item').forEach(el=>{
+    el.style.display=(cat==='all'||el.dataset.cat===cat)?'block':'none';
+  });
+}
+
+function renderPricing(svc){
+  const tabs=Object.keys(pricing);
+  document.getElementById('pkgTabs').innerHTML=tabs.map(t=>`<button class="pkg-tab${t===svc?' active':''}" onclick="switchPkg('${t}',this)">${svcLabels[t]}</button>`).join('');
+  document.getElementById('pkgCards').innerHTML=pricing[svc].map(p=>`
+    <div class="pkg-card${p.hot?' hot':''}">
+      ${p.hot?'<div class="hot-badge">Most Popular</div>':''}
+      <div class="pkg-tier">${p.tier}</div>
+      <div class="pkg-price-row"><div class="pkg-price">$${p.price}</div><div class="pkg-price-sub">/ project</div></div>
+      <div class="pkg-delivery">Delivery in ${p.days} day${p.days>1?'s':''}</div>
+      <ul class="pkg-features">${p.features.map(f=>`<li><span class="chk">✓</span>${f}</li>`).join('')}</ul>
+      <button class="${p.hot?'pkg-btn pkg-btn-solid':'pkg-btn pkg-btn-outline'}" onclick="orderService('${svc}')">Continue →</button>
+    </div>`).join('');
+}
+
+function switchPkg(svc,btn){
+  curSvc=svc;
+  document.querySelectorAll('.pkg-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPricing(svc);
+}
+
+function renderOPkgs(){
+  const svc=document.getElementById('svcSelect').value;
+  curSvc=svc;
+  document.getElementById('oPkgGrid').innerHTML=pricing[svc].map((p,i)=>`
+    <div class="o-pkg${i===selPkg?' sel':''}" onclick="selOPkg(${i},this)">
+      <div class="o-pkg-name">${p.tier}</div>
+      <div class="o-pkg-price">$${p.price}</div>
+      <div class="o-pkg-days">${p.days} day${p.days>1?'s':''}</div>
+    </div>`).join('');
+  updateSummary();
+}
+
+function selOPkg(i,el){
+  selPkg=i;
+  document.querySelectorAll('.o-pkg').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+  updateSummary();
+}
+
+function updateSummary(){
+  const svc=document.getElementById('svcSelect').value;
+  const p=pricing[svc][selPkg];
+  document.getElementById('sumSvc').textContent=svcLabels[svc];
+  document.getElementById('sumPkg').textContent=p.tier;
+  document.getElementById('sumDel').textContent=p.days+' day'+(p.days>1?'s':'');
+  document.getElementById('sumRev').textContent=p.revisions;
+  document.getElementById('sumPrice').textContent='$'+p.price;
+}
+
+function onSvcChange(){selPkg=1;renderOPkgs();}
+
+function orderService(svc){
+  curSvc=svc;selPkg=1;
+  document.getElementById('svcSelect').value=svc;
+  showPage('order',document.querySelectorAll('.nav-btn')[3]);
+  renderOPkgs();
+}
+
+function submitOrder(){
+  document.getElementById('orderFormWrap').style.display='none';
+  document.getElementById('successScreen').style.display='block';
+}
+
+function resetOrder(){
+  selPkg=1;
+  document.getElementById('orderFormWrap').style.display='block';
+  document.getElementById('successScreen').style.display='none';
+  renderOPkgs();
+}
+
+renderPortfolio('all');
+renderPricing('logo');
+renderOPkgs();
+</script>
